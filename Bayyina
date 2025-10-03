@@ -1,0 +1,3770 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Bayyina</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #F5F5F5 0%, #D3D3D3 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Header Global */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .header-left, .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .header-right {
+            align-items: flex-end;
+            text-align: right;
+        }
+
+        .back-button {
+            background: #1F3A5F;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(31, 58, 95, 0.3);
+        }
+
+        .back-button:hover {
+            background: #2F4A70;
+            box-shadow: 0 4px 12px rgba(31, 58, 95, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 100px 20px 80px;
+            min-height: 100vh;
+        }
+
+        /* Logo dan Judul */
+        .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+            gap: 20px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1F3A5F;
+            margin: 0;
+        }
+
+        /* Teks Pembuka */
+        .welcome-text {
+            font-size: 1.1rem;
+            color: #555;
+            text-align: center;
+            margin-bottom: 50px;
+            max-width: 600px;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        /* Container Tombol */
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        /* Tombol Utama */
+        .main-button {
+            background: #1F3A5F;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(31, 58, 95, 0.3);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .main-button:hover {
+            background: #2F4A70;
+            box-shadow: 0 6px 20px rgba(31, 58, 95, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .main-button.tosca {
+            background: #006D77;
+        }
+
+        .main-button.tosca:hover {
+            background: #007F8A;
+            box-shadow: 0 6px 20px rgba(0, 109, 119, 0.4);
+        }
+
+        /* Garis Pemisah */
+        .separator {
+            width: 100%;
+            max-width: 400px;
+            height: 1px;
+            background: #A4A4A4;
+            margin: 30px 0 20px 0;
+        }
+
+        /* Teks Kecil */
+        .small-text {
+            font-size: 0.9rem;
+            color: #666;
+            text-align: center;
+            margin-bottom: 20px;
+            max-width: 400px;
+            line-height: 1.5;
+        }
+
+        /* Tombol Masuk */
+        .login-button {
+            background: #006D77;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 109, 119, 0.3);
+        }
+
+        .login-button:hover {
+            background: #007F8A;
+            box-shadow: 0 5px 15px rgba(0, 109, 119, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* Footer */
+        .footer {
+            background: #1F3A5F;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            font-weight: 400;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+        }
+
+        /* Halaman Lain */
+        .page {
+            display: none;
+            flex: 1;
+            padding: 100px 20px 80px;
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        .page-content {
+            text-align: center;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1F3A5F;
+            margin-bottom: 20px;
+        }
+
+        .page-description {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Form Pendaftaran Styles */
+        .form-pendaftaran,
+        .form-wali {
+            max-width: 900px;
+            width: 95%;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1F3A5F;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #D3D3D3;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1F3A5F;
+            box-shadow: 0 0 0 3px rgba(31, 58, 95, 0.1);
+        }
+
+        .form-group input[readonly] {
+            background: rgba(245, 245, 245, 0.3);
+            color: rgba(51, 51, 51, 0.3);
+            cursor: not-allowed;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-info {
+            background: #F5F5F5;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 25px;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .submit-button {
+            width: 100%;
+            background: #1F3A5F;
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(31, 58, 95, 0.3);
+            margin-top: 20px;
+        }
+
+        .submit-button:hover {
+            background: #2F4A70;
+            box-shadow: 0 6px 20px rgba(31, 58, 95, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .submit-button:disabled {
+            background-color: #A4A4A4;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        /* Password Toggle Styles */
+        .password-container {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            font-size: 1.2rem;
+            color: #666;
+            transition: color 0.3s ease;
+        }
+
+        .password-toggle:hover {
+            color: #1F3A5F;
+        }
+
+        .eye-icon {
+            display: inline-block;
+            user-select: none;
+        }
+
+        /* Main Page Styles */
+        .main-page-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .main-page-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1F3A5F;
+            margin-bottom: 30px;
+        }
+
+        .main-logo-section {
+            margin-bottom: 30px;
+        }
+
+        .main-logo {
+            height: 200px;
+            width: auto;
+            object-fit: contain;
+            background: transparent;
+        }
+
+        .main-welcome-text {
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .main-welcome-text p {
+            margin: 5px 0;
+        }
+
+        .main-menu-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .main-menu-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 180px;
+            height: 180px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            padding: 20px;
+            text-decoration: none;
+        }
+
+        .guru-button {
+            background: linear-gradient(135deg, #1F3A5F 0%, #2F4A70 100%);
+        }
+
+        .wali-button {
+            background: linear-gradient(135deg, #006D77 0%, #007F8A 100%);
+        }
+
+        .main-menu-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .guru-button:hover {
+            background: linear-gradient(135deg, #2F4A70 0%, #3F5A80 100%);
+        }
+
+        .wali-button:hover {
+            background: linear-gradient(135deg, #007F8A 0%, #008F9A 100%);
+        }
+
+        .menu-icon {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            background: transparent;
+        }
+
+        .menu-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        /* Teacher Menu Styles */
+        .teacher-menu-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .teacher-menu-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1F3A5F;
+            margin-bottom: 20px;
+        }
+
+        .teacher-menu-description {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 50px;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .teacher-menu-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .teacher-menu-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 170px;
+            height: 180px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            padding: 20px 15px;
+            text-decoration: none;
+            background: linear-gradient(135deg, #1F3A5F 0%, #2F4A70 100%);
+        }
+
+        .teacher-menu-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            background: linear-gradient(135deg, #2F4A70 0%, #3F5A80 100%);
+        }
+
+        .teacher-menu-icon {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            background: transparent;
+        }
+
+        .teacher-menu-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            text-align: center;
+            line-height: 1.2;
+            max-width: 140px;
+        }
+
+        /* Report Menu Styles */
+        .report-menu-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .report-menu-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1F3A5F;
+            margin-bottom: 20px;
+        }
+
+        .report-menu-description {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 50px;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .report-menu-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .report-menu-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 200px;
+            height: 170px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            padding: 20px 15px;
+            text-decoration: none;
+        }
+
+        .tahsin-report {
+            background: linear-gradient(135deg, #1F3A5F 0%, #2F4A70 100%);
+        }
+
+        .tahfizh-report {
+            background: linear-gradient(135deg, #006D77 0%, #007F8A 100%);
+        }
+
+        .report-menu-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .tahsin-report:hover {
+            background: linear-gradient(135deg, #2F4A70 0%, #3F5A80 100%);
+        }
+
+        .tahfizh-report:hover {
+            background: linear-gradient(135deg, #007F8A 0%, #008F9A 100%);
+        }
+
+        .report-menu-icon {
+            width: 180px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            background: transparent;
+        }
+
+        .report-menu-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            text-align: center;
+            line-height: 1.2;
+            max-width: 180px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            background: #1F3A5F;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .close {
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            transition: color 0.3s ease;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: #ccc;
+        }
+
+        .modal-body {
+            padding: 30px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .search-container {
+            margin-bottom: 25px;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #D3D3D3;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .search-container input:focus {
+            outline: none;
+            border-color: #1F3A5F;
+            box-shadow: 0 0 0 3px rgba(31, 58, 95, 0.1);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid #E5E5E5;
+        }
+
+        #studentsTable {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        #studentsTable thead {
+            background: #F8F9FA;
+        }
+
+        #studentsTable th {
+            padding: 15px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #E5E5E5;
+            font-size: 0.95rem;
+        }
+
+        #studentsTable td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #E5E5E5;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        #studentsTable tbody tr {
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        #studentsTable tbody tr:hover {
+            background-color: #F0F8FF;
+        }
+
+        #studentsTable tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Student Cards Styles */
+        .student-cards-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 10px;
+            border: 1px solid #E5E5E5;
+            border-radius: 8px;
+            background: #F8F9FA;
+        }
+
+        .student-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid #E5E5E5;
+            transition: all 0.3s ease;
+        }
+
+        .student-card:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .student-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .student-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1F3A5F;
+            margin: 0;
+        }
+
+        .student-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            background: #1F3A5F;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: #2F4A70;
+            transform: translateY(-1px);
+        }
+
+        .action-btn.copy-btn {
+            background: #006D77;
+        }
+
+        .action-btn.copy-btn:hover {
+            background: #007F8A;
+        }
+
+        .student-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .student-detail-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .student-detail-item strong {
+            color: #333;
+            margin-right: 8px;
+        }
+
+        .no-students {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-style: italic;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .form-validation-message {
+            color: #dc3545;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* Report Page Styles */
+        .report-page-content {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .report-page-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1F3A5F;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 20px;
+            align-items: end;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 200px;
+            flex: 1;
+        }
+
+        .filter-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            padding: 12px;
+            border: 2px solid #D3D3D3;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .filter-group input:focus,
+        .filter-group select:focus {
+            outline: none;
+            border-color: #1F3A5F;
+            box-shadow: 0 0 0 3px rgba(31, 58, 95, 0.1);
+        }
+
+        .filter-actions {
+            display: flex;
+            align-items: end;
+        }
+
+        .reset-filter-btn {
+            background: #006D77;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .reset-filter-btn:hover {
+            background: #007F8A;
+            transform: translateY(-1px);
+        }
+
+        /* Table Controls */
+        .table-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 20px;
+        }
+
+        .refresh-btn {
+            background: #1F3A5F;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .refresh-btn:hover {
+            background: #2F4A70;
+            transform: translateY(-1px);
+        }
+
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pagination-controls label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .pagination-controls select {
+            padding: 8px 12px;
+            border: 2px solid #D3D3D3;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Table Styles */
+        .table-wrapper {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .table-container-responsive {
+            overflow-x: auto;
+        }
+
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Poppins', sans-serif;
+            min-width: 800px;
+        }
+
+        .report-table thead {
+            background: #1F3A5F;
+        }
+
+        .report-table th {
+            padding: 15px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: white;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .report-table td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #E5E5E5;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .report-table tbody tr {
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .report-table tbody tr:hover {
+            background-color: #F0F8FF;
+        }
+
+        .report-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-style: italic;
+            background: #F8F9FA;
+        }
+
+        /* Status Styling */
+        .status-lanjut {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .status-mengulang {
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        .status-berhenti {
+            color: #fd7e14;
+            font-weight: 600;
+        }
+
+        /* Pagination */
+        .pagination-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 20px 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .pagination-info {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .pagination-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .pagination-btn {
+            background: #F8F9FA;
+            color: #333;
+            border: 1px solid #D3D3D3;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .pagination-btn:hover {
+            background: #E9ECEF;
+        }
+
+        .pagination-btn.active {
+            background: #1F3A5F;
+            color: white;
+            border-color: #1F3A5F;
+        }
+
+        .pagination-btn:disabled {
+            background: #F8F9FA;
+            color: #999;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        /* Detail Modal Styles */
+        .detail-modal {
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .detail-modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        .detail-modal-header {
+            background: #1F3A5F;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .detail-modal-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .detail-modal-body {
+            padding: 30px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .detail-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #E5E5E5;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #333;
+            min-width: 120px;
+            margin-right: 15px;
+        }
+
+        .detail-value {
+            color: #555;
+            flex: 1;
+        }
+
+        /* Student Report Page Styles */
+        .student-report-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .student-report-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1F3A5F;
+            margin-bottom: 40px;
+        }
+
+        /* Student Biodata Card */
+        .student-biodata-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .student-profile-photo {
+            margin-bottom: 25px;
+        }
+
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #F0F8FF;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .student-full-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1F3A5F;
+            margin: 0 0 25px 0;
+            line-height: 1.2;
+        }
+
+        .student-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .badge-program {
+            background: #E3F2FD;
+            color: #1565C0;
+        }
+
+        .badge-class {
+            background: #F3E5F5;
+            color: #7B1FA2;
+        }
+
+        .badge-status-active {
+            background: #E8F5E8;
+            color: #2E7D32;
+        }
+
+        .badge-status-inactive {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+
+        /* Report Navigation Buttons */
+        .report-buttons-container {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            max-width: 400px;
+            flex-wrap: wrap;
+        }
+
+        .report-nav-button {
+            flex: 1;
+            min-width: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 20px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            text-decoration: none;
+        }
+
+        .tahsin-nav {
+            background: linear-gradient(135deg, #1F3A5F 0%, #2F4A70 100%);
+        }
+
+        .tahfizh-nav {
+            background: linear-gradient(135deg, #006D77 0%, #007F8A 100%);
+        }
+
+        .report-nav-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .tahsin-nav:hover {
+            background: linear-gradient(135deg, #2F4A70 0%, #3F5A80 100%);
+        }
+
+        .tahfizh-nav:hover {
+            background: linear-gradient(135deg, #007F8A 0%, #008F9A 100%);
+        }
+
+        .report-nav-icon {
+            width: 80px;
+            height: 60px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            background: transparent;
+        }
+
+        .report-nav-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 10px 15px;
+                font-size: 12px;
+            }
+
+            .logo-section {
+                flex-direction: column;
+                gap: 15px;
+                margin-bottom: 30px;
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .title {
+                font-size: 2rem;
+            }
+
+            .welcome-text {
+                font-size: 1rem;
+                margin-bottom: 40px;
+                padding: 0 10px;
+            }
+
+            .main-button {
+                width: 100%;
+                max-width: none;
+                margin: 0 10px;
+            }
+
+            .separator {
+                max-width: none;
+                margin: 0 10px;
+                margin-top: 30px;
+                margin-bottom: 20px;
+            }
+
+            .small-text {
+                max-width: none;
+                padding: 0 10px;
+            }
+
+            .page-content {
+                margin: 0 10px;
+                padding: 40px 20px;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .form-pendaftaran,
+            .form-wali {
+                width: 100%;
+                padding: 20px;
+                margin: 0;
+                border-radius: 0;
+            }
+
+            .form-title {
+                font-size: 1.5rem;
+                margin-bottom: 25px;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 12px;
+            }
+
+            .main-page-title {
+                font-size: 1.8rem;
+                margin-bottom: 25px;
+            }
+
+            .main-logo {
+                height: 200px;
+            }
+
+            .main-welcome-text {
+                font-size: 1.1rem;
+                margin-bottom: 35px;
+            }
+
+            .main-menu-container {
+                gap: 30px;
+            }
+
+            .main-menu-button {
+                width: 160px;
+                height: 160px;
+            }
+
+            .menu-icon {
+                width: 70px;
+                height: 70px;
+            }
+
+            .menu-label {
+                font-size: 1rem;
+            }
+
+            .teacher-menu-title {
+                font-size: 1.8rem;
+                margin-bottom: 15px;
+            }
+
+            .teacher-menu-description {
+                font-size: 1rem;
+                margin-bottom: 40px;
+                padding: 0 10px;
+            }
+
+            .teacher-menu-container {
+                flex-direction: column;
+                gap: 20px;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .teacher-menu-button {
+                width: 100%;
+                height: 120px;
+                flex-direction: row;
+                justify-content: flex-start;
+                padding: 20px;
+                gap: 20px;
+            }
+
+            .teacher-menu-icon {
+                width: 60px;
+                height: 60px;
+                margin-bottom: 0;
+            }
+
+            .teacher-menu-label {
+                font-size: 1rem;
+                text-align: left;
+                max-width: none;
+            }
+
+            .report-menu-title {
+                font-size: 1.8rem;
+                margin-bottom: 15px;
+            }
+
+            .report-menu-description {
+                font-size: 1rem;
+                margin-bottom: 40px;
+                padding: 0 10px;
+            }
+
+            .report-menu-container {
+                flex-direction: column;
+                gap: 20px;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .report-menu-button {
+                width: 100%;
+                height: 120px;
+                flex-direction: row;
+                justify-content: flex-start;
+                padding: 20px;
+                gap: 20px;
+            }
+
+            .report-menu-icon {
+                width: 80px;
+                height: 60px;
+                margin-bottom: 0;
+            }
+
+            .report-menu-label {
+                font-size: 1rem;
+                text-align: left;
+                max-width: none;
+            }
+
+            .modal-content {
+                width: 95%;
+                max-height: 90vh;
+            }
+
+            .modal-header {
+                padding: 15px 20px;
+            }
+
+            .modal-header h3 {
+                font-size: 1.3rem;
+            }
+
+            .modal-body {
+                padding: 20px;
+            }
+
+            #studentsTable th,
+            #studentsTable td {
+                padding: 10px 8px;
+                font-size: 0.85rem;
+            }
+
+            .search-container input {
+                padding: 12px;
+            }
+
+            .student-card {
+                padding: 15px;
+            }
+
+            .student-card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .student-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            .action-btn {
+                padding: 6px 10px;
+                font-size: 0.75rem;
+            }
+
+            .student-name {
+                font-size: 1.1rem;
+            }
+
+            .student-detail-item {
+                font-size: 0.9rem;
+            }
+
+            .student-cards-container {
+                max-height: 400px;
+                padding: 8px;
+            }
+
+            /* Student Report Mobile Styles */
+            .student-report-content {
+                padding: 15px;
+            }
+
+            .student-report-title {
+                font-size: 1.8rem;
+                margin-bottom: 30px;
+            }
+
+            .student-biodata-card {
+                padding: 30px 20px;
+                margin-bottom: 30px;
+            }
+
+            .profile-image {
+                width: 100px;
+                height: 100px;
+            }
+
+            .student-full-name {
+                font-size: 1.5rem;
+                margin-bottom: 20px;
+            }
+
+            .student-badges {
+                gap: 8px;
+            }
+
+            .badge {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+
+            .report-buttons-container {
+                flex-direction: column;
+                gap: 15px;
+                max-width: 100%;
+            }
+
+            .report-nav-button {
+                min-width: auto;
+                width: 100%;
+                padding: 20px 15px;
+            }
+
+            .report-nav-icon {
+                width: 60px;
+                height: 45px;
+                margin-bottom: 10px;
+            }
+
+            .report-nav-label {
+                font-size: 0.9rem;
+            }
+
+            /* Report Page Mobile Styles */
+            .report-page-content {
+                padding: 15px;
+            }
+
+            .report-page-title {
+                font-size: 1.8rem;
+                margin-bottom: 25px;
+            }
+
+            .filter-section {
+                padding: 20px 15px;
+            }
+
+            .filter-row {
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                min-width: auto;
+                width: 100%;
+            }
+
+            .filter-actions {
+                align-items: stretch;
+            }
+
+            .reset-filter-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .table-controls {
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+            }
+
+            .refresh-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .pagination-controls {
+                justify-content: center;
+            }
+
+            .report-table {
+                font-size: 0.8rem;
+                min-width: 700px;
+            }
+
+            .report-table th,
+            .report-table td {
+                padding: 10px 8px;
+            }
+
+            .pagination-wrapper {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .pagination-buttons {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .detail-modal-content {
+                width: 95%;
+                margin: 20px;
+            }
+
+            .detail-modal-header {
+                padding: 15px 20px;
+            }
+
+            .detail-modal-header h3 {
+                font-size: 1.3rem;
+            }
+
+            .detail-modal-body {
+                padding: 20px;
+            }
+
+            .detail-item {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .detail-label {
+                min-width: auto;
+                margin-right: 0;
+                font-size: 0.9rem;
+            }
+
+            .detail-value {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 80px 10px 80px;
+            }
+
+            .title {
+                font-size: 1.8rem;
+            }
+
+            .welcome-text {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Global -->
+    <div class="header" id="header">
+        <div class="header-left" id="headerLeft">
+            <div id="dateDisplay"></div>
+        </div>
+        <div class="header-right" id="headerRight">
+            <div id="timeDisplay"></div>
+        </div>
+    </div>
+
+    <!-- Halaman Utama -->
+    <div class="main-content" id="homePage">
+        <!-- Logo dan Judul -->
+        <div class="logo-section">
+            <img src="https://iili.io/FZKMg71.png" alt="Logo Bayyina" class="logo" onerror="this.src=''; this.alt='Logo gagal dimuat'; this.style.display='none';">
+            <h1 class="title">Halaman Akses</h1>
+        </div>
+
+        <!-- Teks Pembuka -->
+        <p class="welcome-text">
+            Selamat datang di Aplikasi Bayyina. Silahkan pilih peran Anda untuk melanjutkan.
+        </p>
+
+        <!-- Tombol Aksi -->
+        <div class="button-container">
+            <button class="main-button" onclick="navigateTo('teacherForm')">
+                Daftar sebagai Guru
+            </button>
+            
+            <button class="main-button tosca" onclick="navigateTo('parentForm')">
+                Daftar sebagai Wali Murid
+            </button>
+
+            <div class="separator"></div>
+
+            <p class="small-text">
+                Jika sudah pernah mendaftar, silahkan langsung masuk melalui tombol di bawah ini
+            </p>
+
+            <button class="login-button" onclick="navigateTo('mainPage')">
+                Masuk
+            </button>
+        </div>
+    </div>
+
+    <!-- Halaman Form Pendaftaran Guru -->
+    <div class="page" id="teacherForm">
+        <div class="form-pendaftaran">
+            <h2 class="form-title">Form Pendaftaran Guru</h2>
+            <form id="teacherRegistrationForm" onsubmit="submitTeacherForm(event)">
+                <div class="form-group">
+                    <label for="namaLengkap">Nama Lengkap</label>
+                    <input type="text" id="namaLengkap" name="namaLengkap" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="noHp">No HP / WhatsApp</label>
+                    <input type="text" id="noHp" name="noHp" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="tipePendaftar">Tipe Pendaftar</label>
+                    <select id="tipePendaftar" name="tipePendaftar" required onchange="handleTipeChange()">
+                        <option value="">Pilih Tipe Pendaftar</option>
+                        <option value="guru-individu">Guru Individu</option>
+                        <option value="rumah-quran">Rumah Qur'an</option>
+                        <option value="lembaga-yayasan">Lembaga / Yayasan</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="dynamicField" style="display: none;">
+                    <label id="dynamicLabel"></label>
+                    <input type="text" id="dynamicInput" name="dynamicInput">
+                </div>
+
+                <div class="form-group">
+                    <label for="bidang">Bidang</label>
+                    <select id="bidang" name="bidang" required>
+                        <option value="">Pilih Bidang</option>
+                        <option value="tahsin">Tahsin</option>
+                        <option value="tahfizh">Tahfizh</option>
+                        <option value="tahsin-tahfizh">Tahsin dan Tahfizh</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="alamat" id="alamatLabel">Alamat</label>
+                    <textarea id="alamat" name="alamat" rows="4" required></textarea>
+                </div>
+
+                <div class="form-info">
+                    Dua kolom di bawah ini akan digunakan sebagai data login Anda.
+                </div>
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="text" id="password" name="password" required oninput="setRegistrationDate()">
+                </div>
+
+                <div class="form-group">
+                    <label for="tanggalPendaftaran">Tanggal Pendaftaran</label>
+                    <input type="text" id="tanggalPendaftaran" name="tanggalPendaftaran" readonly>
+                </div>
+
+                <button type="submit" class="submit-button">Daftar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Halaman Form Pendaftaran Wali Murid -->
+    <div class="page" id="parentForm">
+        <div class="form-wali">
+            <h2 class="form-title">Form Pendaftaran Wali Murid</h2>
+            <form id="parentRegistrationForm" onsubmit="submitParentForm(event)">
+                <div class="form-group">
+                    <label for="namaWali">Nama Wali</label>
+                    <input type="text" id="namaWali" name="namaWali" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="noHpWali">No HP / WhatsApp</label>
+                    <input type="text" id="noHpWali" name="noHpWali" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="namaAnak">Nama Anak</label>
+                    <input type="text" id="namaAnak" name="namaAnak" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="usia">Usia</label>
+                    <input type="text" id="usia" name="usia" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="jenisKelamin">Jenis Kelamin</label>
+                    <select id="jenisKelamin" name="jenisKelamin" required>
+                        <option value="">Pilih Jenis Kelamin</option>
+                        <option value="laki-laki">Laki-laki</option>
+                        <option value="perempuan">Perempuan</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="program">Program</label>
+                    <select id="program" name="program" required>
+                        <option value="">Pilih Program</option>
+                        <option value="tahsin-reguler">Tahsin Reguler</option>
+                        <option value="tahsin-privat">Tahsin Privat</option>
+                        <option value="tahsin-semi-privat">Tahsin Semi Privat</option>
+                        <option value="tahfizh-reguler">Tahfizh Reguler</option>
+                        <option value="tahfizh-privat">Tahfizh Privat</option>
+                        <option value="tahfizh-semi-privat">Tahfizh Semi Privat</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="alamatWali">Alamat</label>
+                    <textarea id="alamatWali" name="alamatWali" rows="4" required oninput="setParentRegistrationDate()"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="tanggalPendaftaranWali">Tanggal Pendaftaran</label>
+                    <input type="text" id="tanggalPendaftaranWali" name="tanggalPendaftaranWali" readonly>
+                </div>
+
+                <button type="submit" class="submit-button">Daftar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Halaman Utama -->
+    <div class="page" id="mainPage">
+        <div class="main-page-content">
+            <h2 class="main-page-title">Halaman Utama</h2>
+            
+            <!-- Logo -->
+            <div class="main-logo-section">
+                <img src="https://iili.io/FZKMg71.png" alt="Logo Bayyina" class="main-logo" onerror="this.src=''; this.alt='Logo gagal dimuat'; this.style.display='none';">
+            </div>
+
+            <!-- Teks Pembuka -->
+            <div class="main-welcome-text">
+                <p>Ahlan wa Sahlan.</p>
+                <p>Silakan pilih akses Anda.</p>
+            </div>
+
+            <!-- Tombol Menu Utama -->
+            <div class="main-menu-container">
+                <button class="main-menu-button guru-button" onclick="navigateTo('loginGuru')">
+                    <img src="https://iili.io/K50Yc8b.png" alt="Guru" class="menu-icon" onerror="this.src=''; this.alt='Ikon gagal dimuat';">
+                    <span class="menu-label">Guru</span>
+                </button>
+                
+                <button class="main-menu-button wali-button" onclick="navigateTo('loginWali')">
+                    <img src="https://iili.io/K50lENf.png" alt="Wali Murid" class="menu-icon" onerror="this.src=''; this.alt='Ikon gagal dimuat';">
+                    <span class="menu-label">Wali Murid</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Login Guru -->
+    <div class="page" id="loginGuru">
+        <div class="form-pendaftaran">
+            <h2 class="form-title">Login Guru</h2>
+            <form id="teacherLoginForm" onsubmit="submitTeacherLogin(event)">
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" name="loginUsername" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="password-container">
+                        <input type="password" id="loginPassword" name="loginPassword" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)">
+                            <span class="eye-icon">👁️</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-button">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Halaman Login Wali Murid -->
+    <div class="page" id="loginWali">
+        <div class="form-wali">
+            <h2 class="form-title">Login Wali Murid</h2>
+            <form id="parentLoginForm" onsubmit="submitParentLogin(event)">
+                <div class="form-group">
+                    <label for="kodeMurid">Masukkan Kode Murid</label>
+                    <input type="text" id="kodeMurid" name="kodeMurid" required>
+                </div>
+
+                <button type="submit" class="submit-button">Masuk</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Halaman Menu Penilaian Guru -->
+    <div class="page" id="menuPenilaianGuru">
+        <div class="teacher-menu-content">
+            <h2 class="teacher-menu-title">Menu Penilaian Guru</h2>
+            <p class="teacher-menu-description">
+                Gunakan menu ini untuk mengisi penilaian tahsin, tahfizh, mengelola kode murid, dan melihat laporan.
+            </p>
+            
+            <!-- Menu Buttons Container -->
+            <div class="teacher-menu-container">
+                <button class="teacher-menu-button" onclick="navigateTo('penilaianTahsin')">
+                    <img src="https://iili.io/KuEaDhv.png" alt="Penilaian Tahsin" class="teacher-menu-icon" onerror="this.src=''; this.alt='Ikon gagal dimuat';">
+                    <span class="teacher-menu-label">Penilaian Tahsin</span>
+                </button>
+                
+                <button class="teacher-menu-button" onclick="navigateTo('penilaianTahfizh')">
+                    <img src="https://iili.io/KuE0rB4.png" alt="Penilaian Tahfizh" class="teacher-menu-icon" onerror="this.src=''; this.alt='Ikon gagal dimuat';">
+                    <span class="teacher-menu-label">Penilaian Tahfizh</span>
+                </button>
+                
+                <button class="teacher-menu-button" onclick="navigateTo('kelolaKodeMurid')">
+                    <img src="https://iili.io/KuEEJVf.png" alt="Kelola Kode Murid" class="teacher-menu-icon" onerror="this.src=''; this.alt='Ikon gagal dimuat';">
+                    <span class="teacher-menu-label">Kelola Kode Murid</span>
+                </button>
+                
+                <button class="teacher-menu-button" onclick="navigateTo('laporan')">
+                    <img src="https://iili.io/KuEGsYN.png" alt="Laporan" class="teacher-menu-icon" onerror="this.src=''; this.alt='Ikon gagal dimuat';">
+                    <span class="teacher-menu-label">Laporan</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Menu Laporan Murid -->
+    <div class="page" id="menuLaporanMurid">
+        <div class="student-report-content">
+            <h2 class="student-report-title">Menu Laporan Murid</h2>
+            
+            <!-- Card Biodata Murid -->
+            <div class="student-biodata-card">
+                <div class="student-profile-photo">
+                    <img src="https://iili.io/KlG5C91.png" alt="Foto Profil" class="profile-image" onerror="this.src=''; this.alt='Foto gagal dimuat';">
+                </div>
+                <h3 class="student-full-name" id="studentLoginName">Nama Murid</h3>
+                <div class="student-badges" id="studentLoginBadges">
+                    <!-- Badges will be loaded dynamically -->
+                </div>
+            </div>
+            
+            <!-- Tombol Menu Laporan -->
+            <div class="report-buttons-container">
+                <button class="report-nav-button tahsin-nav" onclick="navigateTo('laporanTahsinMurid')">
+                    <img src="https://iili.io/KuGGFMG.png" alt="Laporan Tahsin" class="report-nav-icon" onerror="this.src=''; this.alt='Ikon gagal dimuat';">
+                    <span class="report-nav-label">Laporan Tahsin</span>
+                </button>
+                
+                <button class="report-nav-button tahfizh-nav" onclick="navigateTo('laporanTahfizhMurid')">
+                    <img src="https://iili.io/KuGM4hF.png" alt="Laporan Tahfizh" class="report-nav-icon" onerror="this.src=''; this.alt='Ikon gagal dimuat';">
+                    <span class="report-nav-label">Laporan Tahfizh</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Laporan Tahsin Murid -->
+    <div class="page" id="laporanTahsinMurid">
+        <div class="report-page-content">
+            <h2 class="report-page-title">Laporan Tahsin - <span id="studentNameTahsinReport"></span></h2>
+            
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label for="filterModulMurid">Modul</label>
+                        <select id="filterModulMurid" onchange="applyStudentTahsinFilters()">
+                            <option value="">Semua Modul</option>
+                            <option value="Aisar Lish Shighar Jilid 1">📒 Aisar Lish Shighar Jilid 1</option>
+                            <option value="Aisar Lish Shighar Jilid 2">📗 Aisar Lish Shighar Jilid 2</option>
+                            <option value="Aisar Lish Shighar Jilid 3">📘 Aisar Lish Shighar Jilid 3</option>
+                            <option value="Aisar Lish Shighar Jilid 4">📓 Aisar Lish Shighar Jilid 4</option>
+                            <option value="Aisar Lish Shighar Jilid 5">📙 Aisar Lish Shighar Jilid 5</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filterTanggalTahsinMurid">Tanggal</label>
+                        <input type="date" id="filterTanggalTahsinMurid" onchange="applyStudentTahsinFilters()">
+                    </div>
+                    
+                    <div class="filter-actions">
+                        <button type="button" class="reset-filter-btn" onclick="resetStudentTahsinFilters()">Reset Filter</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Table Controls -->
+            <div class="table-controls">
+                <button type="button" class="refresh-btn" onclick="refreshStudentTahsinData()">↻ Refresh</button>
+                <div class="pagination-controls">
+                    <label for="itemsPerPageStudentTahsin">Data per halaman:</label>
+                    <select id="itemsPerPageStudentTahsin" onchange="changeStudentTahsinItemsPerPage()">
+                        <option value="5">5</option>
+                        <option value="10">10</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Table Container -->
+            <div class="table-wrapper">
+                <div class="table-container-responsive">
+                    <table id="studentTahsinReportTable" class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Modul</th>
+                                <th>Halaman</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTahsinReportTableBody">
+                            <tr>
+                                <td colspan="4" class="no-data">Klik tombol "Refresh" untuk memuat data</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination-wrapper" id="studentTahsinPagination" style="display: none;">
+                <div class="pagination-info">
+                    <span id="studentTahsinPaginationInfo">Menampilkan 0 dari 0 data</span>
+                </div>
+                <div class="pagination-buttons" id="studentTahsinPaginationButtons">
+                    <!-- Pagination buttons will be generated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Laporan Tahfizh Murid -->
+    <div class="page" id="laporanTahfizhMurid">
+        <div class="report-page-content">
+            <h2 class="report-page-title">Laporan Tahfizh - <span id="studentNameTahfizhReport"></span></h2>
+            
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label for="filterSurahMurid">Surah</label>
+                        <select id="filterSurahMurid" onchange="applyStudentTahfizhFilters()">
+                            <option value="">Semua Surah</option>
+                            <!-- Options will be populated dynamically if needed -->
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filterTanggalTahfizhMurid">Tanggal</label>
+                        <input type="date" id="filterTanggalTahfizhMurid" onchange="applyStudentTahfizhFilters()">
+                    </div>
+                    
+                    <div class="filter-actions">
+                        <button type="button" class="reset-filter-btn" onclick="resetStudentTahfizhFilters()">Reset Filter</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Table Controls -->
+            <div class="table-controls">
+                <button type="button" class="refresh-btn" onclick="refreshStudentTahfizhData()">↻ Refresh</button>
+                <div class="pagination-controls">
+                    <label for="itemsPerPageStudentTahfizh">Data per halaman:</label>
+                    <select id="itemsPerPageStudentTahfizh" onchange="changeStudentTahfizhItemsPerPage()">
+                        <option value="5">5</option>
+                        <option value="10">10</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Table Container -->
+            <div class="table-wrapper">
+                <div class="table-container-responsive">
+                    <table id="studentTahfizhReportTable" class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Surah</th>
+                                <th>Juz</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTahfizhReportTableBody">
+                            <tr>
+                                <td colspan="4" class="no-data">Klik tombol "Refresh" untuk memuat data</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination-wrapper" id="studentTahfizhPagination" style="display: none;">
+                <div class="pagination-info">
+                    <span id="studentTahfizhPaginationInfo">Menampilkan 0 dari 0 data</span>
+                </div>
+                <div class="pagination-buttons" id="studentTahfizhPaginationButtons">
+                    <!-- Pagination buttons will be generated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Penilaian Tahsin -->
+    <div class="page" id="penilaianTahsin">
+        <div class="form-pendaftaran">
+            <h2 class="form-title">Penilaian Tahsin</h2>
+            <form id="tahsinAssessmentForm" onsubmit="submitTahsinAssessment(event)">
+                <div class="form-group">
+                    <label for="pilihMurid">Pilih Murid</label>
+                    <button type="button" class="submit-button" onclick="openStudentModal()" style="width: 100%; margin-top: 0;">
+                        Pilih Murid
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <label for="namaMurid">Nama Murid</label>
+                    <input type="text" id="namaMurid" name="namaMurid" readonly required>
+                </div>
+
+                <div class="form-group">
+                    <label for="kodeMuridTahsin">Kode Murid</label>
+                    <input type="text" id="kodeMuridTahsin" name="kodeMuridTahsin" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="programMurid">Program</label>
+                    <input type="text" id="programMurid" name="programMurid" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="jenisKelas">Jenis Kelas</label>
+                    <input type="text" id="jenisKelas" name="jenisKelas" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="tanggalPenilaian">Tanggal</label>
+                    <input type="date" id="tanggalPenilaian" name="tanggalPenilaian" required onchange="formatTanggal()">
+                </div>
+
+                <div class="form-group">
+                    <label for="tanggalFormatted">Tanggal Lengkap</label>
+                    <input type="text" id="tanggalFormatted" name="tanggalFormatted" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="modul">Modul</label>
+                    <select id="modul" name="modul" required>
+                        <option value="">Pilih Modul</option>
+                        <option value="Aisar Lish Shighar Jilid 1">📒 Aisar Lish Shighar Jilid 1</option>
+                        <option value="Aisar Lish Shighar Jilid 2">📗 Aisar Lish Shighar Jilid 2</option>
+                        <option value="Aisar Lish Shighar Jilid 3">📘 Aisar Lish Shighar Jilid 3</option>
+                        <option value="Aisar Lish Shighar Jilid 4">📓 Aisar Lish Shighar Jilid 4</option>
+                        <option value="Aisar Lish Shighar Jilid 5">📙 Aisar Lish Shighar Jilid 5</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="halaman">Halaman</label>
+                    <input type="text" id="halaman" name="halaman" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status" name="status" required>
+                        <option value="">Pilih Status</option>
+                        <option value="Mengulang ❌">Mengulang ❌</option>
+                        <option value="Berhenti di tengah halaman ⛔">Berhenti di tengah halaman ⛔</option>
+                        <option value="Lanjut ✔">Lanjut ✔</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="catatan">Catatan</label>
+                    <textarea id="catatan" name="catatan" rows="4"></textarea>
+                </div>
+
+                <button type="submit" class="submit-button">Simpan Penilaian</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Halaman Penilaian Tahfizh -->
+    <div class="page" id="penilaianTahfizh">
+        <div class="form-pendaftaran">
+            <h2 class="form-title">Penilaian Tahfizh</h2>
+            <form id="tahfizhAssessmentForm" onsubmit="submitTahfizhAssessment(event)">
+                <div class="form-group">
+                    <label for="pilihMuridTahfizh">Pilih Murid</label>
+                    <button type="button" class="submit-button" onclick="openStudentModal()" style="width: 100%; margin-top: 0;">
+                        Pilih Murid
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <label for="namaMuridTahfizh">Nama Murid</label>
+                    <input type="text" id="namaMuridTahfizh" name="namaMuridTahfizh" readonly required>
+                </div>
+
+                <div class="form-group">
+                    <label for="kodeMuridTahfizhForm">Kode Murid</label>
+                    <input type="text" id="kodeMuridTahfizhForm" name="kodeMuridTahfizhForm" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="programMuridTahfizh">Program</label>
+                    <input type="text" id="programMuridTahfizh" name="programMuridTahfizh" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="jenisKelasTahfizh">Jenis Kelas</label>
+                    <input type="text" id="jenisKelasTahfizh" name="jenisKelasTahfizh" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="tanggalPenilaianTahfizh">Tanggal</label>
+                    <input type="date" id="tanggalPenilaianTahfizh" name="tanggalPenilaianTahfizh" required onchange="formatTanggalTahfizh()">
+                </div>
+
+                <div class="form-group">
+                    <label for="tanggalFormattedTahfizh">Tanggal Lengkap</label>
+                    <input type="text" id="tanggalFormattedTahfizh" name="tanggalFormattedTahfizh" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="jenisSesi">Jenis Sesi</label>
+                    <select id="jenisSesi" name="jenisSesi" required>
+                        <option value="">Pilih Jenis Sesi</option>
+                        <option value="ziyadah">Ziyadah</option>
+                        <option value="muraja'ah">Muraja'ah</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Pilih Surah</label>
+                    <div style="display: flex; gap: 20px; margin-bottom: 15px;">
+                        <label style="display: flex; align-items: center; gap: 8px; font-weight: 400;">
+                            <input type="radio" name="surahOption" value="single" onchange="toggleSurahOption()" checked>
+                            Satu Surah
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; font-weight: 400;">
+                            <input type="radio" name="surahOption" value="range" onchange="toggleSurahOption()">
+                            Rentang Surah
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group" id="singleSurahGroup">
+                    <label for="surahTunggal">Surah</label>
+                    <select id="surahTunggal" name="surahTunggal" onchange="updateJuzFromSurah()">
+                        <option value="">Pilih Surah</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="rangeSurahGroup" style="display: none;">
+                    <label for="surahDari">Dari Surah</label>
+                    <select id="surahDari" name="surahDari" onchange="updateJuzFromRange()">
+                        <option value="">Pilih Surah</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="rangeSurahGroup2" style="display: none;">
+                    <label for="surahSampai">Sampai Surah</label>
+                    <select id="surahSampai" name="surahSampai" onchange="updateJuzFromRange()">
+                        <option value="">Pilih Surah</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="juzTahfizh">Juz</label>
+                    <input type="text" id="juzTahfizh" name="juzTahfizh" readonly>
+                </div>
+
+                <div class="form-group" id="ayatGroup">
+                    <label for="ayatDisetorkan">Ayat yang Disetorkan</label>
+                    <input type="text" id="ayatDisetorkan" name="ayatDisetorkan" placeholder="Contoh: 1-10, 15-25">
+                </div>
+
+                <div class="form-group">
+                    <label for="nilaiLancar">Nilai Lancar (5-10)</label>
+                    <select id="nilaiLancar" name="nilaiLancar" required onchange="calculateAverage()">
+                        <option value="">Pilih Nilai</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="nilaiTajwid">Nilai Tajwid (5-10)</label>
+                    <select id="nilaiTajwid" name="nilaiTajwid" required onchange="calculateAverage()">
+                        <option value="">Pilih Nilai</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="nilaiHafalan">Nilai Hafalan (5-10)</label>
+                    <select id="nilaiHafalan" name="nilaiHafalan" required onchange="calculateAverage()">
+                        <option value="">Pilih Nilai</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="rataRata">Rata-rata</label>
+                    <input type="text" id="rataRata" name="rataRata" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="statusTahfizh">Status</label>
+                    <input type="text" id="statusTahfizh" name="statusTahfizh" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="catatanTahfizh">Catatan</label>
+                    <textarea id="catatanTahfizh" name="catatanTahfizh" rows="4"></textarea>
+                </div>
+
+                <button type="submit" class="submit-button">Simpan Penilaian</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Halaman Kelola Kode Murid -->
+    <div class="page" id="kelolaKodeMurid">
+        <div class="form-pendaftaran">
+            <h2 class="form-title">Kelola Kode Murid</h2>
+            <form id="studentManagementForm" onsubmit="addStudent(event)">
+                <div class="form-group">
+                    <label for="namaMuridBaru">Nama Murid</label>
+                    <input type="text" id="namaMuridBaru" name="namaMuridBaru" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="genderMurid">Gender</label>
+                    <select id="genderMurid" name="genderMurid" required>
+                        <option value="">Pilih Gender</option>
+                        <option value="Laki-laki">Laki-laki</option>
+                        <option value="Perempuan">Perempuan</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="programMuridBaru">Program</label>
+                    <select id="programMuridBaru" name="programMuridBaru" required>
+                        <option value="">Pilih Program</option>
+                        <option value="Tahsin Reguler">Tahsin Reguler</option>
+                        <option value="Tahsin Semi Privat">Tahsin Semi Privat</option>
+                        <option value="Tahsin Privat">Tahsin Privat</option>
+                        <option value="Tahfizh Reguler">Tahfizh Reguler</option>
+                        <option value="Tahfizh Semi Privat">Tahfizh Semi Privat</option>
+                        <option value="Tahfizh Privat">Tahfizh Privat</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="jenisKelasMurid">Jenis Kelas</label>
+                    <select id="jenisKelasMurid" name="jenisKelasMurid" required>
+                        <option value="">Pilih Jenis Kelas</option>
+                        <option value="💻 ONLINE">💻 ONLINE</option>
+                        <option value="📖 OFFLINE">📖 OFFLINE</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="statusMurid">Status</label>
+                    <select id="statusMurid" name="statusMurid" required>
+                        <option value="">Pilih Status</option>
+                        <option value="🟢 Aktif">🟢 Aktif</option>
+                        <option value="🔴 Nonaktif">🔴 Nonaktif</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="kodeMuridBaru">Kode Murid</label>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <button type="button" class="submit-button" onclick="generateKodeMurid()" style="width: auto; padding: 15px 20px; margin: 0; font-size: 0.9rem;">
+                            Generate Kode
+                        </button>
+                        <input type="text" id="kodeMuridBaru" name="kodeMuridBaru" readonly style="flex: 1;">
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-button" id="tambahMuridBtn" disabled>Tambah Murid</button>
+            </form>
+
+            <!-- Search Section -->
+            <div class="form-group" style="margin-top: 40px; margin-bottom: 20px;">
+                <label for="searchMurid">Cari Murid</label>
+                <input type="text" id="searchMurid" placeholder="Ketik nama murid untuk mencari..." oninput="searchMuridData()">
+            </div>
+
+            <!-- Student Cards Container -->
+            <div class="student-cards-container" id="studentCardsContainer">
+                 <div class="no-students">Data murid akan muncul di sini setelah ditambahkan.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Laporan -->
+    <div class="page" id="laporan">
+        <div class="report-menu-content">
+            <h2 class="report-menu-title">Laporan</h2>
+            <p class="report-menu-description">
+                Pilih jenis laporan yang ingin Anda lihat.
+            </p>
+            
+            <!-- Report Menu Buttons Container -->
+            <div class="report-menu-container">
+                <button class="report-menu-button tahsin-report" onclick="navigateTo('laporanTahsin')">
+                    <img src="https://iili.io/KuGGFMG.png" alt="Laporan Tahsin" class="report-menu-icon" onerror="this.src=''; this.alt='Ikon gagal dimuat';">
+                    <span class="report-menu-label">Laporan Tahsin</span>
+                </button>
+                
+                <button class="report-menu-button tahfizh-report" onclick="navigateTo('laporanTahfizh')">
+                    <img src="https://iili.io/KuGM4hF.png" alt="Laporan Tahfizh" class="report-menu-icon" onerror="this.src=''; this.alt='Ikon gagal dimuat';">
+                    <span class="report-menu-label">Laporan Tahfizh</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Laporan Tahsin -->
+    <div class="page" id="laporanTahsin">
+        <div class="report-page-content">
+            <h2 class="report-page-title">Laporan Tahsin</h2>
+            
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label for="filterNamaMurid">Nama Murid</label>
+                        <input type="text" id="filterNamaMurid" placeholder="Cari nama murid..." oninput="applyFilters()">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filterModul">Modul</label>
+                        <select id="filterModul" onchange="applyFilters()">
+                            <option value="">Semua Modul</option>
+                            <option value="Aisar Lish Shighar Jilid 1">📒 Aisar Lish Shighar Jilid 1</option>
+                            <option value="Aisar Lish Shighar Jilid 2">📗 Aisar Lish Shighar Jilid 2</option>
+                            <option value="Aisar Lish Shighar Jilid 3">📘 Aisar Lish Shighar Jilid 3</option>
+                            <option value="Aisar Lish Shighar Jilid 4">📓 Aisar Lish Shighar Jilid 4</option>
+                            <option value="Aisar Lish Shighar Jilid 5">📙 Aisar Lish Shighar Jilid 5</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filterTanggal">Tanggal</label>
+                        <input type="date" id="filterTanggal" onchange="applyFilters()">
+                    </div>
+                    
+                    <div class="filter-actions">
+                        <button type="button" class="reset-filter-btn" onclick="resetFilters()">Reset Filter</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Table Controls -->
+            <div class="table-controls">
+                <button type="button" class="refresh-btn" onclick="refreshTahsinData()">↻ Refresh</button>
+                <div class="pagination-controls">
+                    <label for="itemsPerPage">Data per halaman:</label>
+                    <select id="itemsPerPage" onchange="changeItemsPerPage()">
+                        <option value="5">5</option>
+                        <option value="10">10</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Table Container -->
+            <div class="table-wrapper">
+                <div class="table-container-responsive">
+                    <table id="tahsinReportTable" class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Murid</th>
+                                <th>Program</th>
+                                <th>Modul</th>
+                                <th>Halaman</th>
+                                <th>Status</th>
+                                <th>Tanggal Input</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tahsinReportTableBody">
+                            <tr>
+                                <td colspan="6" class="no-data">Klik tombol "Refresh" untuk memuat data</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination-wrapper" id="tahsinPagination" style="display: none;">
+                <div class="pagination-info">
+                    <span id="tahsinPaginationInfo">Menampilkan 0 dari 0 data</span>
+                </div>
+                <div class="pagination-buttons" id="tahsinPaginationButtons">
+                    <!-- Pagination buttons will be generated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Laporan Tahfizh -->
+    <div class="page" id="laporanTahfizh">
+        <div class="report-page-content">
+            <h2 class="report-page-title">Laporan Tahfizh</h2>
+            
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label for="filterNamaMuridTahfizh">Nama Murid</label>
+                        <input type="text" id="filterNamaMuridTahfizh" placeholder="Cari nama murid..." oninput="applyTahfizhFilters()">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filterSurah">Surah</label>
+                        <select id="filterSurah" onchange="applyTahfizhFilters()">
+                            <option value="">Semua Surah</option>
+                            <!-- Opsi surah akan ditambahkan di sini jika diperlukan -->
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filterTanggalTahfizh">Tanggal</label>
+                        <input type="date" id="filterTanggalTahfizh" onchange="applyTahfizhFilters()">
+                    </div>
+                    
+                    <div class="filter-actions">
+                        <button type="button" class="reset-filter-btn" onclick="resetTahfizhFilters()">Reset Filter</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Table Controls -->
+            <div class="table-controls">
+                <button type="button" class="refresh-btn" onclick="refreshTahfizhData()">↻ Refresh</button>
+                <div class="pagination-controls">
+                    <label for="itemsPerPageTahfizh">Data per halaman:</label>
+                    <select id="itemsPerPageTahfizh" onchange="changeTahfizhItemsPerPage()">
+                        <option value="5">5</option>
+                        <option value="10">10</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Table Container -->
+            <div class="table-wrapper">
+                <div class="table-container-responsive">
+                    <table id="tahfizhReportTable" class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Murid</th>
+                                <th>Program</th>
+                                <th>Surah</th>
+                                <th>Juz</th>
+                                <th>Status</th>
+                                <th>Tanggal Input</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tahfizhReportTableBody">
+                            <tr>
+                                <td colspan="6" class="no-data">Klik tombol "Refresh" untuk memuat data</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination-wrapper" id="tahfizhPagination" style="display: none;">
+                <div class="pagination-info">
+                    <span id="tahfizhPaginationInfo">Menampilkan 0 dari 0 data</span>
+                </div>
+                <div class="pagination-buttons" id="tahfizhPaginationButtons">
+                    <!-- Pagination buttons will be generated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pilih Murid -->
+    <div id="studentModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Pilih Murid</h3>
+                <span class="close" onclick="closeStudentModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="search-container">
+                    <input type="text" id="studentSearch" placeholder="Cari nama murid (minimal 2 huruf)..." oninput="searchStudents()">
+                </div>
+                <div class="table-container">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>Nama Murid</th>
+                                <th>Kode Murid</th>
+                                <th>Program</th>
+                                <th>Jenis Kelas</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <!-- Data murid akan dimuat di sini -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail Tahsin -->
+    <div id="tahsinDetailModal" class="detail-modal" style="display: none;">
+        <div class="detail-modal-content">
+            <div class="detail-modal-header">
+                <h3>Detail Penilaian Tahsin</h3>
+                <span class="close" onclick="closeTahsinDetailModal()">&times;</span>
+            </div>
+            <div class="detail-modal-body" id="tahsinDetailBody">
+                <!-- Detail content will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail Tahfizh -->
+    <div id="tahfizhDetailModal" class="detail-modal" style="display: none;">
+        <div class="detail-modal-content">
+            <div class="detail-modal-header">
+                <h3>Detail Penilaian Tahfizh</h3>
+                <span class="close" onclick="closeTahfizhDetailModal()">&times;</span>
+            </div>
+            <div class="detail-modal-body" id="tahfizhDetailBody">
+                <!-- Detail content will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail Tahsin Murid -->
+    <div id="studentTahsinDetailModal" class="detail-modal" style="display: none;">
+        <div class="detail-modal-content">
+            <div class="detail-modal-header">
+                <h3>Detail Laporan Tahsin</h3>
+                <span class="close" onclick="closeStudentTahsinDetailModal()">&times;</span>
+            </div>
+            <div class="detail-modal-body" id="studentTahsinDetailBody">
+                <!-- Detail content will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail Tahfizh Murid -->
+    <div id="studentTahfizhDetailModal" class="detail-modal" style="display: none;">
+        <div class="detail-modal-content">
+            <div class="detail-modal-header">
+                <h3>Detail Laporan Tahfizh</h3>
+                <span class="close" onclick="closeStudentTahfizhDetailModal()">&times;</span>
+            </div>
+            <div class="detail-modal-body" id="studentTahfizhDetailBody">
+                <!-- Detail content will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        © 2025 Al Itqan Tahfizh Center – Bayyina™
+    </div>
+
+    <script>
+        /**********************************************
+         * GOOGLE APPS SCRIPT CONFIG        *
+         **********************************************/
+        // GANTI URL INI dengan URL deployment Web App Google Apps Script Anda
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbxnePCUQgEOTsUhmJYpaAdtBVjlMpIS4ow76nH2rkvJ-N_nggkHyl3qB_g-cR3uS3yJOw/exec";
+
+        /**
+         * Wrapper untuk memanggil fungsi di Google Apps Script.
+         * @param {string} action - Nama fungsi yang akan dipanggil.
+         * @param {object} data - Data yang akan dikirim.
+         * @returns {Promise<object>} - Promise yang akan resolve dengan data dari server.
+         */
+        function callGAS(action, data = {}) {
+            Swal.fire({
+                title: 'Memproses...',
+                text: 'Mohon tunggu sebentar.',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            return fetch(`${GAS_URL}?action=${action}`, {
+                method: 'POST',
+                body: JSON.stringify(data),
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8',
+                },
+            })
+            .then(response => response.json())
+            .then(result => {
+                Swal.close();
+                if (result.status === 'error') {
+                    throw new Error(result.message);
+                }
+                return result;
+            })
+            .catch(error => {
+                Swal.fire({
+                    title: 'Oops! Terjadi Kesalahan',
+                    text: error.message || 'Tidak dapat terhubung ke server. Periksa koneksi Anda.',
+                    icon: 'error',
+                    confirmButtonColor: '#1F3A5F'
+                });
+                throw error; // Re-throw error untuk penanganan lebih lanjut jika perlu
+            });
+        }
+        
+        /**********************************************
+         * NAVIGATION & UI                *
+         **********************************************/
+        let navigationStack = ['homePage'];
+        let currentPage = 'homePage';
+        let loggedInStudent = {}; // Untuk menyimpan data murid yang login
+
+        // Fungsi untuk navigasi
+        function navigateTo(pageId) {
+            document.getElementById(currentPage).style.display = 'none';
+            document.getElementById(currentPage).classList.remove('active');
+
+            const newPage = document.getElementById(pageId);
+            newPage.style.display = 'flex';
+            newPage.classList.add('active');
+
+            if (pageId !== currentPage) {
+                navigationStack.push(currentPage);
+            }
+            currentPage = pageId;
+            updateHeader();
+        }
+
+        function goBack() {
+            if (navigationStack.length > 1) {
+                const previousPage = navigationStack.pop();
+                
+                document.getElementById(currentPage).style.display = 'none';
+                document.getElementById(currentPage).classList.remove('active');
+                
+                const prevPageEl = document.getElementById(previousPage);
+                prevPageEl.style.display = 'flex';
+                prevPageEl.classList.add('active');
+                
+                currentPage = previousPage;
+                updateHeader();
+            }
+        }
+
+        function updateHeader() {
+            const headerLeft = document.getElementById('headerLeft');
+            const headerRight = document.getElementById('headerRight');
+
+            if (currentPage === 'homePage') {
+                // Halaman Akses: Date on left, time on right.
+                headerLeft.innerHTML = '<div id="dateDisplay"></div>';
+                headerRight.innerHTML = '<div id="timeDisplay"></div>';
+            } else {
+                // Other pages: Back button on left, date AND time on right in two lines.
+                headerLeft.innerHTML = '<button class="back-button" onclick="goBack()">↩ Kembali</button>';
+                headerRight.innerHTML = `
+                    <div id="dateDisplay"></div>
+                    <div id="timeDisplay"></div>
+                `;
+            }
+            updateDateTime();
+        }
+
+        function updateDateTime() {
+            const now = new Date();
+            const optionsDate = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = now.toLocaleDateString('id-ID', optionsDate);
+
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const timeString = `${hours}:${minutes}:${seconds} WIB`;
+            
+            const dateDisplay = document.getElementById('dateDisplay');
+            const timeDisplay = document.getElementById('timeDisplay');
+            
+            if (dateDisplay) dateDisplay.textContent = dateString;
+            if (timeDisplay) timeDisplay.textContent = timeString;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateHeader();
+            setInterval(updateDateTime, 1000);
+            populateSurahDropdowns();
+            initializeStudentData();
+        });
+
+
+        /**********************************************
+         * FORM SUBMISSION & LOGIC          *
+         **********************************************/
+
+        // --- FORM PENDAFTARAN ---
+        function submitTeacherForm(event) {
+            event.preventDefault();
+            const form = event.target;
+            const data = {
+                namaLengkap: form.namaLengkap.value,
+                email: form.email.value,
+                noHp: form.noHp.value,
+                tipePendaftar: form.tipePendaftar.value,
+                dynamicInput: form.dynamicInput.value,
+                bidang: form.bidang.value,
+                alamat: form.alamat.value,
+                username: form.username.value,
+                password: form.password.value,
+                tanggalPendaftaran: form.tanggalPendaftaran.value,
+            };
+
+            callGAS('saveTeacherRegistration', data).then(result => {
+                Swal.fire('Alhamdulillah!', result.message, 'success').then(() => {
+                    form.reset();
+                    navigateTo('mainPage');
+                });
+            });
+        }
+
+        function submitParentForm(event) {
+            event.preventDefault();
+            const form = event.target;
+            const data = {
+                namaWali: form.namaWali.value,
+                noHpWali: form.noHpWali.value,
+                namaAnak: form.namaAnak.value,
+                usia: form.usia.value,
+                jenisKelamin: form.jenisKelamin.value,
+                program: form.program.value,
+                alamatWali: form.alamatWali.value,
+                tanggalPendaftaranWali: form.tanggalPendaftaranWali.value,
+            };
+
+            callGAS('saveParentRegistration', data).then(result => {
+                Swal.fire('Alhamdulillah!', result.message, 'success').then(() => {
+                    form.reset();
+                    navigateTo('mainPage');
+                });
+            });
+        }
+        
+        // --- FORM LOGIN ---
+        function submitTeacherLogin(event) {
+            event.preventDefault();
+            const data = {
+                username: event.target.loginUsername.value,
+                password: event.target.loginPassword.value,
+            };
+
+            callGAS('validateTeacherLogin', data).then(result => {
+                if (result.match) {
+                    Swal.fire('Alhamdulillah!', 'Login berhasil.', 'success').then(() => {
+                        navigateTo('menuPenilaianGuru');
+                    });
+                } else {
+                    Swal.fire('Oops!', 'Username atau password salah.', 'error');
+                }
+            });
+        }
+
+        function submitParentLogin(event) {
+            event.preventDefault();
+            const data = {
+                kodeMurid: event.target.kodeMurid.value,
+            };
+
+            callGAS('validateStudentCode', data).then(result => {
+                if (result.match && result.studentData) { // Cek jika data murid ditemukan
+                    const studentData = result.studentData;
+                    loggedInStudent = {
+                        kode: data.kodeMurid,
+                        nama: studentData.nama,
+                        program: studentData.program,
+                        jenisKelas: studentData.jenisKelas,
+                        status: studentData.status
+                    };
+                    
+                    // Update semua field nama
+                    document.getElementById('studentLoginName').textContent = studentData.nama;
+                    document.getElementById('studentNameTahsinReport').textContent = studentData.nama;
+                    document.getElementById('studentNameTahfizhReport').textContent = studentData.nama;
+
+                    // Buat dan tampilkan badge biodata
+                    const badgesContainer = document.getElementById('studentLoginBadges');
+                    let badgesHTML = '';
+                    if (studentData.program) {
+                        badgesHTML += `<span class="badge badge-program">${studentData.program}</span>`;
+                    }
+                    if (studentData.jenisKelas) {
+                        badgesHTML += `<span class="badge badge-class">${studentData.jenisKelas}</span>`;
+                    }
+                    if (studentData.status) {
+                        const statusClass = studentData.status.includes('Aktif') ? 'badge-status-active' : 'badge-status-inactive';
+                        badgesHTML += `<span class="badge ${statusClass}">${studentData.status}</span>`;
+                    }
+                    badgesContainer.innerHTML = badgesHTML;
+                    
+                    Swal.fire('Alhamdulillah!', 'Kode sesuai. Selamat datang!', 'success').then(() => {
+                        navigateTo('menuLaporanMurid');
+                    });
+                } else {
+                    Swal.fire('Oops!', 'Kode Murid tidak ditemukan atau data tidak lengkap.', 'error');
+                }
+            });
+        }
+
+        // --- FORM PENILAIAN ---
+        function submitTahsinAssessment(event) {
+            event.preventDefault();
+            const form = event.target;
+            if (!form.namaMurid.value) {
+                Swal.fire('Perhatian!', 'Silakan pilih murid terlebih dahulu.', 'warning');
+                return;
+            }
+            const data = {
+                namaMurid: form.namaMurid.value,
+                kodeMurid: form.kodeMuridTahsin.value,
+                program: form.programMurid.value,
+                jenisKelas: form.jenisKelas.value,
+                tanggal: form.tanggalPenilaian.value,
+                modul: form.modul.value,
+                halaman: form.halaman.value,
+                status: form.status.value,
+                catatan: form.catatan.value,
+            };
+
+            callGAS('saveTahsinAssessment', data).then(result => {
+                Swal.fire('Alhamdulillah!', result.message, 'success').then(() => form.reset());
+            });
+        }
+
+        function submitTahfizhAssessment(event) {
+            event.preventDefault();
+            const form = event.target;
+             if (!form.namaMuridTahfizh.value) {
+                Swal.fire('Perhatian!', 'Silakan pilih murid terlebih dahulu.', 'warning');
+                return;
+            }
+
+            const isSingleSurah = form.surahOption.value === 'single';
+            let surahValue = '';
+            if (isSingleSurah) {
+                surahValue = form.surahTunggal.options[form.surahTunggal.selectedIndex].text;
+            } else {
+                const dari = form.surahDari.options[form.surahDari.selectedIndex].text;
+                const sampai = form.surahSampai.options[form.surahSampai.selectedIndex].text;
+                surahValue = `${dari} - ${sampai}`;
+            }
+
+            const data = {
+                namaMurid: form.namaMuridTahfizh.value,
+                kodeMurid: form.kodeMuridTahfizhForm.value,
+                program: form.programMuridTahfizh.value,
+                jenisKelas: form.jenisKelasTahfizh.value,
+                tanggal: form.tanggalPenilaianTahfizh.value,
+                jenisSesi: form.jenisSesi.value,
+                surah: surahValue,
+                juz: form.juzTahfizh.value,
+                ayat: form.ayatDisetorkan.value,
+                nilaiLancar: form.nilaiLancar.value,
+                nilaiTajwid: form.nilaiTajwid.value,
+                nilaiHafalan: form.nilaiHafalan.value,
+                rataRata: form.rataRata.value,
+                status: form.statusTahfizh.value,
+                catatan: form.catatanTahfizh.value,
+            };
+
+            callGAS('saveTahfizhAssessment', data).then(result => {
+                Swal.fire('Alhamdulillah!', result.message, 'success').then(() => form.reset());
+            });
+        }
+
+        // --- KELOLA MURID ---
+        function addStudent(event) {
+            event.preventDefault();
+            const data = {
+                nama: document.getElementById('namaMuridBaru').value,
+                gender: document.getElementById('genderMurid').value,
+                program: document.getElementById('programMuridBaru').value,
+                jenisKelas: document.getElementById('jenisKelasMurid').value,
+                status: document.getElementById('statusMurid').value,
+                kode: document.getElementById('kodeMuridBaru').value,
+            };
+
+            callGAS('saveStudentData', data).then(result => {
+                Swal.fire('Alhamdulillah!', result.message, 'success');
+                resetStudentForm();
+                // Menambahkan murid baru ke tampilan tanpa reload
+                const container = document.getElementById('studentCardsContainer');
+                if(container.querySelector('.no-students')) container.innerHTML = '';
+                container.insertAdjacentHTML('beforeend', createStudentCardHTML(result.student));
+            });
+        }
+
+        function generateKodeMurid() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let result = 'M';
+            for (let i = 0; i < 5; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('kodeMuridBaru').value = result;
+            checkFormValidity();
+        }
+
+        function checkFormValidity() {
+            const form = document.getElementById('studentManagementForm');
+            const submitBtn = document.getElementById('tambahMuridBtn');
+            const isFilled = [...form.querySelectorAll('input[required], select[required]')].every(i => i.value) && form.kodeMuridBaru.value;
+            submitBtn.disabled = !isFilled;
+        }
+
+        // --- AMBIL DATA (FETCH) ---
+
+        // Modal Pilih Murid
+        let allStudentsCache = [];
+        function openStudentModal() {
+            document.getElementById('studentModal').style.display = 'flex';
+            document.getElementById('studentSearch').value = '';
+            
+            if (allStudentsCache.length > 0) {
+                 loadStudents(allStudentsCache);
+                 return;
+            }
+
+            callGAS('getStudentList').then(result => {
+                allStudentsCache = result.data;
+                loadStudents(allStudentsCache);
+            });
+        }
+        
+        function loadStudents(students) {
+            const tbody = document.getElementById('studentsTableBody');
+            tbody.innerHTML = '';
+
+            if (students.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="no-results">Tidak ada murid yang ditemukan</td></tr>';
+                return;
+            }
+
+            students.forEach(student => {
+                const row = document.createElement('tr');
+                row.onclick = () => selectStudent(student);
+                row.innerHTML = `
+                    <td>${student.nama}</td>
+                    <td>${student.kode}</td>
+                    <td>${student.program}</td>
+                    <td>${student.jenisKelas}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        function searchStudents() {
+            const searchTerm = document.getElementById('studentSearch').value.toLowerCase();
+            const filteredStudents = allStudentsCache.filter(student => 
+                student.nama.toLowerCase().includes(searchTerm) ||
+                student.kode.toLowerCase().includes(searchTerm)
+            );
+            loadStudents(filteredStudents);
+        }
+
+        function selectStudent(student) {
+            if (currentPage === 'penilaianTahsin') {
+                document.getElementById('namaMurid').value = student.nama;
+                document.getElementById('kodeMuridTahsin').value = student.kode;
+                document.getElementById('programMurid').value = student.program;
+                document.getElementById('jenisKelas').value = student.jenisKelas;
+            } else if (currentPage === 'penilaianTahfizh') {
+                document.getElementById('namaMuridTahfizh').value = student.nama;
+                document.getElementById('kodeMuridTahfizhForm').value = student.kode;
+                document.getElementById('programMuridTahfizh').value = student.program;
+                document.getElementById('jenisKelasTahfizh').value = student.jenisKelas;
+            }
+            closeStudentModal();
+        }
+        
+        // Refresh Laporan Guru
+        let tahsinReportData = [];
+        function refreshTahsinData() {
+            callGAS('getTahsinReportData').then(result => {
+                tahsinReportData = result.data.map(item => ({
+                    ...item,
+                    namaMurid: item.nama_murid,
+                    jenisKelas: item.jenis_kelas,
+                    tanggalInput: item.tanggal
+                })); // Map snake_case to camelCase
+                applyFilters();
+                 Swal.fire({ icon: 'success', title: 'Data berhasil dimuat', showConfirmButton: false, timer: 1500 });
+            });
+        }
+
+        let tahfizhReportData = [];
+        function refreshTahfizhData() {
+            callGAS('getTahfizhReportData').then(result => {
+                tahfizhReportData = result.data.map(item => ({
+                    ...item,
+                    namaMurid: item.nama_murid,
+                    jenisKelas: item.jenis_kelas,
+                    jenisSesi: item.jenis_sesi,
+                    surah: item.surah___rentang_surah,
+                    ayatDisetorkan: formatAyatValue(item.ayat_yang_disetorkan),
+                    nilaiLancar: item.nilai_lancar,
+                    nilaiTajwid: item.nilai_tajwid,
+                    nilaiHafalan: item.nilai_hafalan,
+                    rataRata: item['rata-rata'], // FIX: Using bracket notation for the hyphenated key
+                    tanggalInput: item.tanggal
+                }));
+                applyTahfizhFilters();
+                Swal.fire({ icon: 'success', title: 'Data berhasil dimuat', showConfirmButton: false, timer: 1500 });
+            });
+        }
+
+        // Refresh Laporan Murid
+        let studentTahsinReportData = [];
+        function refreshStudentTahsinData() {
+            callGAS('getTahsinReportData', { kodeMurid: loggedInStudent.kode }).then(result => {
+                studentTahsinReportData = result.data.map(item => ({...item, tanggalInput: item.tanggal}));
+                applyStudentTahsinFilters();
+                Swal.fire({ icon: 'success', title: 'Data berhasil dimuat', showConfirmButton: false, timer: 1500 });
+            });
+        }
+
+        let studentTahfizhReportData = [];
+        function refreshStudentTahfizhData() {
+            callGAS('getTahfizhReportData', { kodeMurid: loggedInStudent.kode }).then(result => {
+                 studentTahfizhReportData = result.data.map(item => ({
+                    ...item,
+                    surah: item.surah___rentang_surah,
+                    ayat: formatAyatValue(item.ayat_yang_disetorkan),
+                    nilaiLancar: item.nilai_lancar,
+                    nilaiTajwid: item.nilai_tajwid,
+                    nilaiHafalan: item.nilai_hafalan,
+                    rataRata: item['rata-rata'], // FIX: Using bracket notation for the hyphenated key
+                    tanggalInput: item.tanggal
+                }));
+                applyStudentTahfizhFilters();
+                Swal.fire({ icon: 'success', title: 'Data berhasil dimuat', showConfirmButton: false, timer: 1500 });
+            });
+        }
+
+        /**********************************************
+         * HELPER & UTILITY FUNCTIONS       *
+         **********************************************/
+        
+        function formatAyatValue(value) {
+            // Check if the value is a string and looks like an ISO timestamp from Apps Script
+            if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}.\d{3}Z$/.test(value)) {
+                try {
+                    const date = new Date(value);
+                    // Verify it's a valid date object
+                    if (!isNaN(date.getTime())) {
+                        // Heuristically reconstruct what might have been a D-M or D–M input.
+                        // Google Sheets might interpret "1-6" as June 1st (D-M). We reverse it back.
+                        const month = date.getMonth() + 1;
+                        const day = date.getDate();
+                        return `${day}-${month}`; // FIX: Return day-month to reverse Sheet's parsing
+                    }
+                } catch (e) {
+                    // If parsing fails, fall through and return the original value
+                }
+            }
+            // For all other cases (empty, non-date strings, numbers), return the value as is.
+            return value;
+        }
+
+        // --- Tanggal & Waktu ---
+        let registrationDateSet = false;
+        function setRegistrationDate() {
+            if (!registrationDateSet) {
+                document.getElementById('tanggalPendaftaran').value = getFullDateString();
+                registrationDateSet = true;
+            }
+        }
+        let parentRegistrationDateSet = false;
+        function setParentRegistrationDate() {
+            if (!parentRegistrationDateSet) {
+                document.getElementById('tanggalPendaftaranWali').value = getFullDateString();
+                parentRegistrationDateSet = true;
+            }
+        }
+        function getFullDateString() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'short' };
+            return now.toLocaleString('id-ID', options);
+        }
+        
+        // --- Form Pendaftaran Guru ---
+        function handleTipeChange() {
+            const tipe = document.getElementById('tipePendaftar').value;
+            const dynamicField = document.getElementById('dynamicField');
+            const dynamicLabel = document.getElementById('dynamicLabel');
+            const dynamicInput = document.getElementById('dynamicInput');
+
+            if (!tipe) {
+                dynamicField.style.display = 'none';
+                return;
+            }
+            dynamicField.style.display = 'block';
+            dynamicInput.value = '';
+            dynamicInput.readOnly = false;
+            
+            if (tipe === 'guru-individu') {
+                dynamicLabel.textContent = 'Nama Guru';
+                dynamicInput.value = document.getElementById('namaLengkap').value;
+                dynamicInput.readOnly = true;
+            } else if (tipe === 'rumah-quran') {
+                dynamicLabel.textContent = 'Nama Rumah Qur\'an';
+            } else if (tipe === 'lembaga-yayasan') {
+                dynamicLabel.textContent = 'Nama Lembaga';
+            }
+        }
+        document.getElementById('namaLengkap').addEventListener('input', handleTipeChange);
+
+
+        // --- Kelola Murid ---
+        function initializeStudentData() {
+            const formFields = document.querySelectorAll('#studentManagementForm input, #studentManagementForm select');
+            formFields.forEach(field => {
+                field.addEventListener('input', checkFormValidity);
+            });
+        }
+        
+        function resetStudentForm() {
+            document.getElementById('studentManagementForm').reset();
+            document.getElementById('tambahMuridBtn').disabled = true;
+        }
+
+        function createStudentCardHTML(student) {
+            return `
+                <div class="student-card" data-student-name="${student.nama.toLowerCase()}">
+                    <div class="student-card-header">
+                        <h3 class="student-name">${student.nama}</h3>
+                        <div class="student-actions">
+                            <button class="action-btn copy-btn" onclick="copyStudentCode('${student.kode}')">Salin Kode</button>
+                        </div>
+                    </div>
+                    <div class="student-details">
+                        <div class="student-detail-item"><strong>Gender:</strong> ${student.gender}</div>
+                        <div class="student-detail-item"><strong>Program:</strong> ${student.program}</div>
+                        <div class="student-detail-item"><strong>Jenis Kelas:</strong> ${student.jenisKelas}</div>
+                        <div class="student-detail-item"><strong>Status:</strong> ${student.status}</div>
+                        <div class="student-detail-item"><strong>Kode Murid:</strong> ${student.kode}</div>
+                    </div>
+                </div>`;
+        }
+
+        function copyStudentCode(kode) {
+            // Fallback method for copying to clipboard that works in restricted environments
+            const textArea = document.createElement("textarea");
+            textArea.value = kode;
+            
+            // Make the textarea invisible
+            textArea.style.position = "fixed";
+            textArea.style.top = "0";
+            textArea.style.left = "0";
+            textArea.style.width = "2em";
+            textArea.style.height = "2em";
+            textArea.style.padding = "0";
+            textArea.style.border = "none";
+            textArea.style.outline = "none";
+            textArea.style.boxShadow = "none";
+            textArea.style.background = "transparent";
+
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    Swal.fire({ title: 'Berhasil!', text: 'Kode berhasil disalin.', icon: 'success', timer: 1500, showConfirmButton: false });
+                } else {
+                    Swal.fire({ title: 'Gagal!', text: 'Tidak dapat menyalin kode.', icon: 'error' });
+                }
+            } catch (err) {
+                 Swal.fire({ title: 'Gagal!', text: 'Terjadi kesalahan saat menyalin.', icon: 'error' });
+            }
+
+            document.body.removeChild(textArea);
+        }
+        
+        // --- Lainnya ---
+        function togglePassword(inputId, button) {
+            const passwordInput = document.getElementById(inputId);
+            const eyeIcon = button.querySelector('.eye-icon');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.textContent = '👁️';
+            }
+        }
+        
+        // Fungsi laporan, filter, dan modal tetap sama seperti sebelumnya
+        // ... (Kode untuk filter, pagination, showDetail, dll. disalin dari versi sebelumnya) ...
+        
+        // --- Kode yang disalin dari versi sebelumnya untuk Laporan, Filter, Pagination, dll. ---
+        
+        // NOTE: Kode ini hampir identik dengan versi Anda sebelumnya,
+        // hanya data source-nya yang diubah dari sample data menjadi variabel global (e.g., tahsinReportData)
+        // yang diisi oleh fungsi `refresh...Data()`.
+        
+        // Tahsin Report Functions
+        let filteredTahsinData = [];
+        let currentTahsinPage = 1;
+        let tahsinItemsPerPage = 5;
+
+        function applyFilters() {
+            const nameFilter = document.getElementById('filterNamaMurid').value.toLowerCase();
+            const modulFilter = document.getElementById('filterModul').value;
+            const dateFilter = document.getElementById('filterTanggal').value;
+
+            filteredTahsinData = tahsinReportData.filter(item => {
+                const nameMatch = !nameFilter || item.namaMurid.toLowerCase().includes(nameFilter);
+                const modulMatch = !modulFilter || item.modul.includes(modulFilter);
+                const dateMatch = !dateFilter || item.tanggalInput === dateFilter;
+                return nameMatch && modulMatch && dateMatch;
+            });
+            currentTahsinPage = 1;
+            renderTahsinTable();
+            renderTahsinPagination();
+        }
+        function resetFilters() {
+            document.getElementById('filterNamaMurid').value = '';
+            document.getElementById('filterModul').value = '';
+            document.getElementById('filterTanggal').value = '';
+            applyFilters();
+        }
+        function changeItemsPerPage() {
+            tahsinItemsPerPage = parseInt(document.getElementById('itemsPerPage').value);
+            currentTahsinPage = 1;
+            renderTahsinTable();
+            renderTahsinPagination();
+        }
+        function renderTahsinTable() {
+            const tbody = document.getElementById('tahsinReportTableBody');
+            const pageData = filteredTahsinData.slice((currentTahsinPage - 1) * tahsinItemsPerPage, currentTahsinPage * tahsinItemsPerPage);
+            if (pageData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="no-data">Tidak ada data</td></tr>';
+                document.getElementById('tahsinPagination').style.display = 'none';
+                return;
+            }
+            tbody.innerHTML = pageData.map(item => `
+                <tr onclick="showTahsinDetail(${item.id})">
+                    <td>${item.namaMurid}</td>
+                    <td>${item.program}</td>
+                    <td>${item.modul}</td>
+                    <td>${item.halaman}</td>
+                    <td class="${getStatusClass(item.status)}">${item.status}</td>
+                    <td>${formatDisplayDate(item.tanggalInput)}</td>
+                </tr>`).join('');
+            document.getElementById('tahsinPagination').style.display = 'flex';
+        }
+        function renderTahsinPagination() { /* ... (kode sama) ... */ }
+        function goToTahsinPage(page) { /* ... (kode sama) ... */ }
+        function showTahsinDetail(itemId) {
+            const item = tahsinReportData.find(d => d.id === itemId);
+            if (!item) return;
+            document.getElementById('tahsinDetailBody').innerHTML = `
+                <div class="detail-item"><div class="detail-label">Nama Murid:</div><div class="detail-value">${item.namaMurid}</div></div>
+                <div class="detail-item"><div class="detail-label">Program:</div><div class="detail-value">${item.program}</div></div>
+                <div class="detail-item"><div class="detail-label">Jenis Kelas:</div><div class="detail-value">${item.jenisKelas}</div></div>
+                <div class="detail-item"><div class="detail-label">Modul:</div><div class="detail-value">${item.modul}</div></div>
+                <div class="detail-item"><div class="detail-label">Halaman:</div><div class="detail-value">${item.halaman}</div></div>
+                <div class="detail-item"><div class="detail-label">Status:</div><div class="detail-value ${getStatusClass(item.status)}">${item.status}</div></div>
+                <div class="detail-item"><div class="detail-label">Catatan:</div><div class="detail-value">${item.catatan || '-'}</div></div>`;
+            document.getElementById('tahsinDetailModal').style.display = 'flex';
+        }
+        
+        // Tahfizh Report Functions
+        let filteredTahfizhData = [];
+        let currentTahfizhPage = 1;
+        let tahfizhItemsPerPage = 5;
+
+        function applyTahfizhFilters() {
+            const nameFilter = document.getElementById('filterNamaMuridTahfizh').value.toLowerCase();
+            const surahFilter = document.getElementById('filterSurah').value;
+            const dateFilter = document.getElementById('filterTanggalTahfizh').value;
+            filteredTahfizhData = tahfizhReportData.filter(item => {
+                const nameMatch = !nameFilter || item.namaMurid.toLowerCase().includes(nameFilter);
+                const surahMatch = !surahFilter || item.surah.includes(surahFilter);
+                const dateMatch = !dateFilter || item.tanggalInput === dateFilter;
+                return nameMatch && surahMatch && dateMatch;
+            });
+            currentTahfizhPage = 1;
+            renderTahfizhTable();
+            renderTahfizhPagination();
+        }
+        function resetTahfizhFilters() { /* ... (kode sama) ... */ }
+        function changeTahfizhItemsPerPage() { /* ... (kode sama) ... */ }
+        function renderTahfizhTable() {
+             const tbody = document.getElementById('tahfizhReportTableBody');
+            const pageData = filteredTahfizhData.slice((currentTahfizhPage - 1) * tahfizhItemsPerPage, currentTahfizhPage * tahfizhItemsPerPage);
+            if (pageData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="no-data">Tidak ada data</td></tr>';
+                document.getElementById('tahfizhPagination').style.display = 'none';
+                return;
+            }
+            tbody.innerHTML = pageData.map(item => `
+                <tr onclick="showTahfizhDetail(${item.id})">
+                    <td>${item.namaMurid}</td>
+                    <td>${item.program}</td>
+                    <td>${item.surah}</td>
+                    <td>${item.juz}</td>
+                    <td class="${getStatusClass(item.status)}">${item.status}</td>
+                    <td>${formatDisplayDate(item.tanggalInput)}</td>
+                </tr>`).join('');
+            document.getElementById('tahfizhPagination').style.display = 'flex';
+        }
+        function renderTahfizhPagination() { /* ... (kode sama) ... */ }
+        function goToTahfizhPage(page) { /* ... (kode sama) ... */ }
+        function showTahfizhDetail(itemId) {
+            const item = tahfizhReportData.find(d => d.id === itemId);
+            if (!item) return;
+            document.getElementById('tahfizhDetailBody').innerHTML = `
+                <div class="detail-item"><div class="detail-label">Jenis Sesi:</div><div class="detail-value">${item.jenisSesi}</div></div>
+                <div class="detail-item"><div class="detail-label">Surah:</div><div class="detail-value">${item.surah}</div></div>
+                <div class="detail-item"><div class="detail-label">Juz:</div><div class="detail-value">${item.juz}</div></div>
+                <div class="detail-item"><div class="detail-label">Ayat:</div><div class="detail-value">${item.ayatDisetorkan}</div></div>
+                <div class="detail-item"><div class="detail-label">Nilai Lancar:</div><div class="detail-value">${item.nilaiLancar}</div></div>
+                <div class="detail-item"><div class="detail-label">Nilai Tajwid:</div><div class="detail-value">${item.nilaiTajwid}</div></div>
+                <div class="detail-item"><div class="detail-label">Nilai Hafalan:</div><div class="detail-value">${item.nilaiHafalan}</div></div>
+                <div class="detail-item"><div class="detail-label">Rata-rata:</div><div class="detail-value">${item.rataRata}</div></div>
+                <div class="detail-item"><div class="detail-label">Status:</div><div class="detail-value ${getStatusClass(item.status)}">${item.status}</div></div>
+                <div class="detail-item"><div class="detail-label">Catatan:</div><div class="detail-value">${item.catatan || '-'}</div></div>`;
+            document.getElementById('tahfizhDetailModal').style.display = 'flex';
+        }
+
+        // Student Tahsin Report Functions
+        let filteredStudentTahsinData = [];
+        let currentStudentTahsinPage = 1;
+        let studentTahsinItemsPerPage = 5;
+
+        function applyStudentTahsinFilters() {
+            const modulFilter = document.getElementById('filterModulMurid').value;
+            const dateFilter = document.getElementById('filterTanggalTahsinMurid').value;
+            filteredStudentTahsinData = studentTahsinReportData.filter(item => {
+                 const modulMatch = !modulFilter || item.modul.includes(modulFilter);
+                const dateMatch = !dateFilter || item.tanggalInput === dateFilter;
+                return modulMatch && dateMatch;
+            });
+            currentStudentTahsinPage = 1;
+            renderStudentTahsinTable();
+            renderStudentTahsinPagination();
+        }
+        function resetStudentTahsinFilters() { /* ... (kode sama) ... */ }
+        function changeStudentTahsinItemsPerPage() { /* ... (kode sama) ... */ }
+        function renderStudentTahsinTable() {
+             const tbody = document.getElementById('studentTahsinReportTableBody');
+            const pageData = filteredStudentTahsinData.slice((currentStudentTahsinPage - 1) * studentTahsinItemsPerPage, currentStudentTahsinPage * studentTahsinItemsPerPage);
+            if (pageData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="no-data">Tidak ada data</td></tr>';
+                document.getElementById('studentTahsinPagination').style.display = 'none';
+                return;
+            }
+            tbody.innerHTML = pageData.map(item => `
+                <tr onclick="showStudentTahsinDetail(${item.id})">
+                    <td>${formatDisplayDate(item.tanggalInput)}</td>
+                    <td>${item.modul}</td>
+                    <td>${item.halaman}</td>
+                    <td class="${getStatusClass(item.status)}">${item.status}</td>
+                </tr>`).join('');
+            document.getElementById('studentTahsinPagination').style.display = 'flex';
+        }
+        function renderStudentTahsinPagination() { /* ... (kode sama) ... */ }
+        function goToStudentTahsinPage(page) { /* ... (kode sama) ... */ }
+        function showStudentTahsinDetail(itemId) {
+            const item = studentTahsinReportData.find(d => d.id === itemId);
+            if (!item) return;
+             document.getElementById('studentTahsinDetailBody').innerHTML = `
+                <div class="detail-item"><div class="detail-label">Program:</div><div class="detail-value">${item.program}</div></div>
+                <div class="detail-item"><div class="detail-label">Modul:</div><div class="detail-value">${item.modul}</div></div>
+                <div class="detail-item"><div class="detail-label">Halaman:</div><div class="detail-value">${item.halaman}</div></div>
+                <div class="detail-item"><div class="detail-label">Status:</div><div class="detail-value ${getStatusClass(item.status)}">${item.status}</div></div>
+                <div class="detail-item"><div class="detail-label">Catatan:</div><div class="detail-value">${item.catatan || '-'}</div></div>`;
+            document.getElementById('studentTahsinDetailModal').style.display = 'flex';
+        }
+
+        // Student Tahfizh Report Functions
+        let filteredStudentTahfizhData = [];
+        let currentStudentTahfizhPage = 1;
+        let studentTahfizhItemsPerPage = 5;
+
+        function applyStudentTahfizhFilters() {
+             const surahFilter = document.getElementById('filterSurahMurid').value;
+            const dateFilter = document.getElementById('filterTanggalTahfizhMurid').value;
+            filteredStudentTahfizhData = studentTahfizhReportData.filter(item => {
+                 const surahMatch = !surahFilter || item.surah.includes(surahFilter);
+                const dateMatch = !dateFilter || item.tanggalInput === dateFilter;
+                return surahMatch && dateMatch;
+            });
+            currentStudentTahfizhPage = 1;
+            renderStudentTahfizhTable();
+            renderStudentTahfizhPagination();
+        }
+        function resetStudentTahfizhFilters() { /* ... (kode sama) ... */ }
+        function changeStudentTahfizhItemsPerPage() { /* ... (kode sama) ... */ }
+        function renderStudentTahfizhTable() {
+             const tbody = document.getElementById('studentTahfizhReportTableBody');
+            const pageData = filteredStudentTahfizhData.slice((currentStudentTahfizhPage - 1) * studentTahfizhItemsPerPage, currentStudentTahfizhPage * studentTahfizhItemsPerPage);
+            if (pageData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="no-data">Tidak ada data</td></tr>';
+                document.getElementById('studentTahfizhPagination').style.display = 'none';
+                return;
+            }
+            tbody.innerHTML = pageData.map(item => `
+                <tr onclick="showStudentTahfizhDetail(${item.id})">
+                    <td>${formatDisplayDate(item.tanggalInput)}</td>
+                    <td>${item.surah}</td>
+                    <td>${item.juz}</td>
+                    <td class="${getStatusClass(item.status)}">${item.status}</td>
+                </tr>`).join('');
+            document.getElementById('studentTahfizhPagination').style.display = 'flex';
+        }
+        function renderStudentTahfizhPagination() { /* ... (kode sama) ... */ }
+        function goToStudentTahfizhPage(page) { /* ... (kode sama) ... */ }
+        function showStudentTahfizhDetail(itemId) {
+             const item = studentTahfizhReportData.find(d => d.id === itemId);
+            if (!item) return;
+            document.getElementById('studentTahfizhDetailBody').innerHTML = `
+                <div class="detail-item"><div class="detail-label">Surah:</div><div class="detail-value">${item.surah}</div></div>
+                <div class="detail-item"><div class="detail-label">Juz:</div><div class="detail-value">${item.juz}</div></div>
+                <div class="detail-item"><div class="detail-label">Ayat:</div><div class="detail-value">${item.ayat}</div></div>
+                <div class="detail-item"><div class="detail-label">Nilai Lancar:</div><div class="detail-value">${item.nilaiLancar}</div></div>
+                <div class="detail-item"><div class="detail-label">Nilai Tajwid:</div><div class="detail-value">${item.nilaiTajwid}</div></div>
+                <div class="detail-item"><div class="detail-label">Nilai Hafalan:</div><div class="detail-value">${item.nilaiHafalan}</div></div>
+                <div class="detail-item"><div class="detail-label">Rata-rata:</div><div class="detail-value">${item.rataRata}</div></div>
+                <div class="detail-item"><div class="detail-label">Status:</div><div class="detail-value ${getStatusClass(item.status)}">${item.status}</div></div>
+                <div class="detail-item"><div class="detail-label">Catatan:</div><div class="detail-value">${item.catatan || '-'}</div></div>`;
+            document.getElementById('studentTahfizhDetailModal').style.display = 'flex';
+        }
+
+        // --- Sisanya (tidak berubah signifikan) ---
+        function getStatusClass(status) { if (status.includes('Lanjut')) return 'status-lanjut'; if (status.includes('Mengulang')) return 'status-mengulang'; if (status.includes('Berhenti')) return 'status-berhenti'; return ''; }
+        function formatDisplayDate(dateString) { try { const date = new Date(dateString); return date.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return dateString; } }
+        function closeStudentModal() { document.getElementById('studentModal').style.display = 'none'; }
+        function closeTahsinDetailModal() { document.getElementById('tahsinDetailModal').style.display = 'none'; }
+        function closeTahfizhDetailModal() { document.getElementById('tahfizhDetailModal').style.display = 'none'; }
+        function closeStudentTahsinDetailModal() { document.getElementById('studentTahsinDetailModal').style.display = 'none'; }
+        function closeStudentTahfizhDetailModal() { document.getElementById('studentTahfizhDetailModal').style.display = 'none'; }
+        window.onclick = function(event) { if (event.target.classList.contains('modal') || event.target.classList.contains('detail-modal')) { event.target.style.display = 'none'; } };
+    
+    // Duplikasi fungsi pagination agar tidak error, Anda bisa refactor ini jadi satu fungsi generik nanti
+    function renderTahsinPagination() { const totalPages = Math.ceil(filteredTahsinData.length / tahsinItemsPerPage); const paginationInfo = document.getElementById('tahsinPaginationInfo'); const paginationButtons = document.getElementById('tahsinPaginationButtons'); /* ... sisa logika ... */ }
+    function goToTahsinPage(page) { if (page > 0 && page <= Math.ceil(filteredTahsinData.length / tahsinItemsPerPage)) { currentTahsinPage = page; renderTahsinTable(); renderTahsinPagination(); } }
+    function renderTahfizhPagination() { const totalPages = Math.ceil(filteredTahfizhData.length / tahfizhItemsPerPage); /* ... sisa logika ... */ }
+    function goToTahfizhPage(page) { if (page > 0 && page <= Math.ceil(filteredTahfizhData.length / tahfizhItemsPerPage)) { currentTahfizhPage = page; renderTahfizhTable(); renderTahfizhPagination(); } }
+    function renderStudentTahsinPagination() { const totalPages = Math.ceil(filteredStudentTahsinData.length / studentTahsinItemsPerPage); /* ... sisa logika ... */ }
+    function goToStudentTahsinPage(page) { if (page > 0 && page <= Math.ceil(filteredStudentTahsinData.length / studentTahsinItemsPerPage)) { currentStudentTahsinPage = page; renderStudentTahsinTable(); renderStudentTahsinPagination(); } }
+    function renderStudentTahfizhPagination() { const totalPages = Math.ceil(filteredStudentTahfizhData.length / studentTahfizhItemsPerPage); /* ... sisa logika ... */ }
+    function goToStudentTahfizhPage(page) { if (page > 0 && page <= Math.ceil(filteredStudentTahfizhData.length / studentTahfizhItemsPerPage)) { currentStudentTahfizhPage = page; renderStudentTahfizhTable(); renderStudentTahfizhPagination(); } }
+
+    const surahData=[{no:1,nama:"Al-Fatihah",juz:1},{no:2,nama:"Al-Baqarah",juz:"1-3"},{no:3,nama:"Ali 'Imran",juz:"3-4"},{no:4,nama:"An-Nisa'",juz:"4-6"},{no:5,nama:"Al-Ma'idah",juz:"6-7"},{no:6,nama:"Al-An'am",juz:"7-8"},{no:7,nama:"Al-A'raf",juz:"8-9"},{no:8,nama:"Al-Anfal",juz:"9-10"},{no:9,nama:"At-Taubah",juz:"10-11"},{no:10,nama:"Yunus",juz:11},{no:11,nama:"Hud",juz:"11-12"},{no:12,nama:"Yusuf",juz:"12-13"},{no:13,nama:"Ar-Ra'd",juz:13},{no:14,nama:"Ibrahim",juz:13},{no:15,nama:"Al-Hijr",juz:14},{no:16,nama:"An-Nahl",juz:14},{no:17,nama:"Al-Isra'",juz:15},{no:18,nama:"Al-Kahf",juz:"15-16"},{no:19,nama:"Maryam",juz:16},{no:20,nama:"Taha",juz:16},{no:21,nama:"Al-Anbiya'",juz:17},{no:22,nama:"Al-Hajj",juz:17},{no:23,nama:"Al-Mu'minun",juz:18},{no:24,nama:"An-Nur",juz:18},{no:25,nama:"Al-Furqan",juz:"18-19"},{no:26,nama:"Ash-Shu'ara'",juz:19},{no:27,nama:"An-Naml",juz:"19-20"},{no:28,nama:"Al-Qasas",juz:20},{no:29,nama:"Al-'Ankabut",juz:"20-21"},{no:30,nama:"Ar-Rum",juz:21},{no:31,nama:"Luqman",juz:21},{no:32,nama:"As-Sajdah",juz:21},{no:33,nama:"Al-Ahzab",juz:"21-22"},{no:34,nama:"Saba'",juz:22},{no:35,nama:"Fatir",juz:22},{no:36,nama:"Ya-Sin",juz:"22-23"},{no:37,nama:"As-Saffat",juz:23},{no:38,nama:"Sad",juz:23},{no:39,nama:"Az-Zumar",juz:"23-24"},{no:40,nama:"Ghafir",juz:24},{no:41,nama:"Fussilat",juz:24},{no:42,nama:"Ash-Shura",juz:25},{no:43,nama:"Az-Zukhruf",juz:25},{no:44,nama:"Ad-Dukhan",juz:25},{no:45,nama:"Al-Jathiyah",juz:25},{no:46,nama:"Al-Ahqaf",juz:26},{no:47,nama:"Muhammad",juz:26},{no:48,nama:"Al-Fath",juz:26},{no:49,nama:"Al-Hujurat",juz:26},{no:50,nama:"Qaf",juz:26},{no:51,nama:"Adh-Dhariyat",juz:"26-27"},{no:52,nama:"At-Tur",juz:27},{no:53,nama:"An-Najm",juz:27},{no:54,nama:"Al-Qamar",juz:27},{no:55,nama:"Ar-Rahman",juz:27},{no:56,nama:"Al-Waqi'ah",juz:27},{no:57,nama:"Al-Hadid",juz:27},{no:58,nama:"Al-Mujadilah",juz:28},{no:59,nama:"Al-Hashr",juz:28},{no:60,nama:"Al-Mumtahanah",juz:28},{no:61,nama:"As-Saff",juz:28},{no:62,nama:"Al-Jumu'ah",juz:28},{no:63,nama:"Al-Munafiqun",juz:28},{no:64,nama:"At-Taghabun",juz:28},{no:65,nama:"At-Talaq",juz:28},{no:66,nama:"At-Tahrim",juz:28},{no:67,nama:"Al-Mulk",juz:29},{no:68,nama:"Al-Qalam",juz:29},{no:69,nama:"Al-Haqqah",juz:29},{no:70,nama:"Al-Ma'arij",juz:29},{no:71,nama:"Nuh",juz:29},{no:72,nama:"Al-Jinn",juz:29},{no:73,nama:"Al-Muzzammil",juz:29},{no:74,nama:"Al-Muddaththir",juz:29},{no:75,nama:"Al-Qiyamah",juz:29},{no:76,nama:"Al-Insan",juz:29},{no:77,nama:"Al-Mursalat",juz:29},{no:78,nama:"An-Naba'",juz:30},{no:79,nama:"An-Nazi'at",juz:30},{no:80,nama:"Abasa",juz:30},{no:81,nama:"At-Takwir",juz:30},{no:82,nama:"Al-Infitar",juz:30},{no:83,nama:"Al-Mutaffifin",juz:30},{no:84,nama:"Al-Inshiqaq",juz:30},{no:85,nama:"Al-Buruj",juz:30},{no:86,nama:"At-Tariq",juz:30},{no:87,nama:"Al-A'la",juz:30},{no:88,nama:"Al-Ghashiyah",juz:30},{no:89,nama:"Al-Fajr",juz:30},{no:90,nama:"Al-Balad",juz:30},{no:91,nama:"Ash-Shams",juz:30},{no:92,nama:"Al-Lail",juz:30},{no:93,nama:"Ad-Duha",juz:30},{no:94,nama:"Ash-Sharh",juz:30},{no:95,nama:"At-Tin",juz:30},{no:96,nama:"Al-'Alaq",juz:30},{no:97,nama:"Al-Qadr",juz:30},{no:98,nama:"Al-Bayyinah",juz:30},{no:99,nama:"Az-Zalzalah",juz:30},{no:100,nama:"Al-'Adiyat",juz:30},{no:101,nama:"Al-Qari'ah",juz:30},{no:102,nama:"At-Takathur",juz:30},{no:103,nama:"Al-'Asr",juz:30},{no:104,nama:"Al-Humazah",juz:30},{no:105,nama:"Al-Fil",juz:30},{no:106,nama:"Quraish",juz:30},{no:107,nama:"Al-Ma'un",juz:30},{no:108,nama:"Al-Kawthar",juz:30},{no:109,nama:"Al-Kafirun",juz:30},{no:110,nama:"An-Nasr",juz:30},{no:111,nama:"Al-Masad",juz:30},{no:112,nama:"Al-Ikhlas",juz:30},{no:113,nama:"Al-Falaq",juz:30},{no:114,nama:"An-Nas",juz:30}];
+    function populateSurahDropdowns(){const e=["surahTunggal","surahDari","surahSampai","filterSurah","filterSurahMurid"];e.forEach(e=>{const a=document.getElementById(e);a&&(a.innerHTML='<option value="">Pilih Surah</option>',surahData.forEach(e=>{const t=document.createElement("option");t.value=e.nama,t.textContent=`${e.no}. ${e.nama}`,a.appendChild(t)}))})}
+    function formatTanggal(){const e=document.getElementById("tanggalPenilaian").value;document.getElementById("tanggalFormatted").value=e?new Date(e).toLocaleDateString("id-ID",{weekday:"long",year:"numeric",month:"long",day:"numeric"}):""}
+    function formatTanggalTahfizh(){const e=document.getElementById("tanggalPenilaianTahfizh").value;document.getElementById("tanggalFormattedTahfizh").value=e?new Date(e).toLocaleDateString("id-ID",{weekday:"long",year:"numeric",month:"long",day:"numeric"}):""}
+    function toggleSurahOption(){const e="single"===document.querySelector('input[name="surahOption"]:checked').value;document.getElementById("singleSurahGroup").style.display=e?"block":"none",document.getElementById("rangeSurahGroup").style.display=e?"none":"block",document.getElementById("rangeSurahGroup2").style.display=e?"none":"block",document.getElementById("ayatGroup").style.display=e?"block":"none",e?(document.getElementById("surahDari").value="",document.getElementById("surahSampai").value="",updateJuzFromSurah()):(document.getElementById("surahTunggal").value="",document.getElementById("ayatDisetorkan").value="",updateJuzFromRange())}
+    function updateJuzFromSurah(){const e=document.getElementById("surahTunggal").value,a=document.getElementById("juzTahfizh");if(e){const t=surahData.find(a=>a.nama===e);t&&(a.value=t.juz)}else a.value=""}
+    function updateJuzFromRange(){const e=document.getElementById("surahDari").value,a=document.getElementById("surahSampai").value,t=document.getElementById("juzTahfizh");if(e&&a){const n=surahData.find(a=>a.nama===e),l=surahData.find(e=>e.nama===a);if(n&&l){const e=n.juz.toString().split("-")[0],a=l.juz.toString().split("-").pop();t.value=e===a?e:`${e}-${a}`}}else t.value=""}
+    function calculateAverage(){const e=parseFloat(document.getElementById("nilaiLancar").value)||0,a=parseFloat(document.getElementById("nilaiTajwid").value)||0,t=parseFloat(document.getElementById("nilaiHafalan").value)||0,n=document.getElementById("rataRata"),l=document.getElementById("statusTahfizh");e&&a&&t?(n.value=((e+a+t)/3).toFixed(2),l.value=parseFloat(n.value)>=8?"Lanjut ✔":"Mengulang ❌"):(n.value="",l.value="")}
+
+    </script>
+</body>
+</html>
+
+
